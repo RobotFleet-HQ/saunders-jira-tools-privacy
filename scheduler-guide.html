@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheduler User Guide | Saunders Jira Tools</title>
+<style>
+:root{color-scheme:light}body{margin:0;background:#f4f7fb;color:#15223b;font:1rem/1.65 system-ui,sans-serif}main{max-width:47rem;margin:2rem auto;padding:clamp(1rem,5vw,3rem);background:#fff;border:1px solid #d8e1ed;border-radius:1rem}h1{line-height:1.15;font-size:clamp(2rem,5vw,3rem);margin:.3rem 0 1rem}h2{line-height:1.25;margin-top:1.85rem}a{color:#1452a1}code{background:#edf2f8;padding:.15em .3em;border-radius:.25rem}footer{border-top:1px solid #d8e1ed;margin-top:2rem;padding-top:1rem}@media(max-width:52rem){main{margin:.75rem}}
+</style>
+</head>
+<body><main>
+<header><div>Saunders Jira Tools</div><h1>Scheduler User Guide</h1><p>Create recurring issues in Jira Cloud on a daily, weekly, or monthly schedule.</p></header>
+<h2>Create a schedule</h2>
+<ol><li>Open the Jira project and select <strong>Recurring Tasks</strong>.</li><li>Select <strong>New schedule</strong>. Enter a summary and, optionally, a description.</li><li>Choose an issue type available in your project and select <strong>Daily</strong>, <strong>Weekly</strong>, or <strong>Monthly</strong>.</li><li>Enter the first run time in <strong>Next Run UTC</strong>. Use a UTC timestamp such as <code>2027-01-15T15:30Z</code>. Turn on <strong>Enabled</strong> and save the schedule.</li></ol>
+<h2>When issues are created</h2>
+<p>The app checks for due schedules hourly. The time you enter is when the schedule becomes eligible, not a guarantee of creation at that exact minute. Use <strong>Run Now</strong> to create a real issue immediately; review the next run afterward. <strong>Pause</strong> stops future runs until you resume the schedule. Deleting a schedule does not delete Jira issues it already created.</p>
+<h2>Check a run or fix an error</h2>
+<p>Open the <strong>Execution log</strong> to see recent runs, whether they were scheduled or manual, and any issue key or error returned. If an issue was not created, check that the schedule is enabled, the issue type is still available, and the app has permission to create issues in that project. Jira may reject issue types whose required fields cannot be supplied by the app. If the outcome is uncertain, check Jira before triggering another run.</p>
+<h2>Get help</h2>
+<p>Email <a href="mailto:sales@tradedatahub.net">sales@tradedatahub.net</a> with the UTC time, issue key (if one was created), and a redacted error message. Do not include credentials or sensitive issue content.</p>
+<footer><a href="./">Scheduler privacy policy</a></footer>
+</main></body></html>
