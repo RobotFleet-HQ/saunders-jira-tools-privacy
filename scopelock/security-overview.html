@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ScopeLock | Security</title><style>body{font:17px/1.6 system-ui;color:#102543;max-width:760px;margin:5vh auto;padding:0 5vw;overflow-wrap:anywhere}nav{border-bottom:4px solid #00b49b;padding-bottom:16px}a{color:#0953ab}nav a{margin-right:16px}td,th{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid #ccd}h1{line-height:1.2}</style><nav><a href="support.html">Support</a> <a href="privacy-policy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="security-overview.html">Security</a></nav><main><h1 id="scopelock-security-overview">ScopeLock Security Overview</h1>
+<p>RobotFleet-HQ · December 13, 2026</p>
+<table>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hosting</td>
+<td>100% Atlassian Forge UI Kit and Forge functions. No Forge Remotes,
+external servers, external database or external runtime fetch
+destinations.</td>
+</tr>
+<tr class="even">
+<td>Storage</td>
+<td>Installation-scoped Atlassian Forge SQL holds estimates, revisions
+and the decision audit. Internal notes live in Jira. There is no
+configured transmission of Jira content to third parties.</td>
+</tr>
+<tr class="odd">
+<td>Agent access</td>
+<td>The resolver uses Jira asUser to verify issue visibility and Edit
+Issues before order updates. The dashboard searches the current project
+as the viewer and fetches only the matching order IDs from storage.</td>
+</tr>
+<tr class="even">
+<td>Portal access</td>
+<td>The customer module supports an authenticated, unlicensed request
+reporter. App-side JSM reads are checked against the trusted issue key,
+request and reporter before returning an order or saving a
+decision.</td>
+</tr>
+<tr class="odd">
+<td>Decisions</td>
+<td>Changes are version checked; edits to approved orders request new
+approval. Earlier revisions and decision notes remain in the order
+audit. Jira Activity notes are internal, posted only after the
+authoritative decision is saved.</td>
+</tr>
+<tr class="even">
+<td>CSV</td>
+<td>Export is generated in the viewer's browser for orders they can see.
+It excludes audit notes and supports spreadsheet-safe title escaping.
+After copying, the user controls the CSV.</td>
+</tr>
+<tr class="odd">
+<td>Scopes</td>
+<td>read:jira-work, read:servicedesk-request, write:jira-work and
+write:servicedesk-request. The internal note uses the JSM comment
+API.</td>
+</tr>
+<tr class="even">
+<td>Lifecycle</td>
+<td>Forge SQL data retention/recovery follow Atlassian's hosted storage
+lifecycle; Jira comments and external copies of exports have their own
+lifecycle.</td>
+</tr>
+</tbody>
+</table>
+</main></html>
