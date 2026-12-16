@@ -1,14 +1,32 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ScopeLock | Support</title><style>body{font:17px/1.6 system-ui;color:#102543;max-width:760px;margin:5vh auto;padding:0 5vw;overflow-wrap:anywhere}nav{border-bottom:4px solid #00b49b;padding-bottom:16px}a{color:#0953ab}nav a{margin-right:16px}td,th{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid #ccd}h1{line-height:1.2}</style><nav><a href="support.html">Support</a> <a href="privacy-policy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="security-overview.html">Security</a></nav><main><h1 id="scopelock-support">ScopeLock support</h1>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ScopeLock | Support</title><style>body{font:17px/1.6 system-ui;color:#102543;max-width:760px;margin:5vh auto;padding:0 5vw;overflow-wrap:anywhere}nav{border-bottom:4px solid #00b49b;padding-bottom:16px}a{color:#0953ab}nav a{margin-right:16px}td,th{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid #ccd}h1{line-height:1.2}label{display:block;margin:1em 0}select,textarea,button{display:block;box-sizing:border-box;max-width:100%;font:inherit;padding:.5em;border:1px solid #56687c;border-radius:5px}textarea{width:100%}button{background:#0953ab;color:white;cursor:pointer}form{background:#eff7fa;padding:1em}</style><nav><a href="support.html">Support</a> <a href="privacy-policy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="security-overview.html">Security</a></nav><main><h1 id="scopelock-support">ScopeLock support</h1>
 <p>RobotFleet-HQ · December 13, 2026</p>
-<h2 id="get-help">Get help</h2>
-<p>Email <a
-href="mailto:sales@tradedatahub.net?subject=ScopeLock%20support"><span>sales@tradedatahub.net</span></a>
-with ScopeLock in the subject. Include your role, the screen you used,
-what you expected, what happened and the approximate time with time
-zone. For privacy or security concerns, mark the subject
-accordingly.</p>
-<p>Do not include credentials, customer records, tenant IDs or
-unredacted screenshots.</p>
+<p><a href="guide.html">Read the setup and user guide</a> for agent, reporter and billing instructions.</p>
+<h2 id="get-help">Request help by email</h2>
+<p>Choose a topic and prepare a message. Review it in your email app and press Send. This page does not create a ticket or send anything automatically.</p>
+<p><strong>Keep private information out.</strong> Omit credentials, customer records, tenant IDs, unredacted screenshots and exploit details. For a security report, ask for a private follow-up.</p>
+<form id="request" hidden autocomplete="off">
+<label>Topic<select id="topic"><option>Access</option><option>Estimate</option><option>Portal decision</option><option>CSV export</option><option>Billing</option><option>Privacy</option><option>Security</option></select></label>
+<label>Your role<select id="role"><option>Agent</option><option>Reporter</option><option>Administrator</option><option>Other</option></select></label>
+<label>What happened? Include the screen, expected result and approximate time with time zone.<textarea id="summary" rows="5" maxlength="320" required></textarea></label>
+<button>Prepare email</button>
+<p id="result" aria-live="polite"></p>
+</form>
+<p>You can also email <a href="mailto:sales@tradedatahub.net?subject=ScopeLock%20support">sales@tradedatahub.net</a> directly with ScopeLock in the subject.</p>
+<script>
+const form=document.querySelector('#request'),summary=document.querySelector('#summary'),result=document.querySelector('#result');
+form.addEventListener('input',()=>{result.replaceChildren();summary.setCustomValidity('')});
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ const text=summary.value.trim();
+ if(!text){summary.setCustomValidity('Enter a short description.');summary.reportValidity();return}
+ const topic=document.querySelector('#topic').value,role=document.querySelector('#role').value;
+ const link=document.createElement('a');
+ link.href='mailto:sales@tradedatahub.net?subject='+encodeURIComponent('ScopeLock – '+topic)+'&body='+encodeURIComponent('Role: '+role+'\r\n'+text);
+ link.textContent='Open draft in your email app';
+ result.replaceChildren(link);link.focus();
+});
+form.hidden=false;
+</script>
 <h2 id="check-a-change-order">Check a change order</h2>
 <p>Agents can review the revision and decision history on the issue. The
 original reporter should sign in to the portal and open the request to
