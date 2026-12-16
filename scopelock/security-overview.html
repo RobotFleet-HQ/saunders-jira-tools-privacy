@@ -17,7 +17,7 @@ destinations.</td>
 <tr class="even">
 <td>Storage</td>
 <td>Installation-scoped Atlassian Forge SQL holds estimates, revisions
-and the decision audit. Internal notes live in Jira. There is no
+and the decision audit. Internal activity entries live in Jira. There is no
 configured transmission of Jira content to third parties.</td>
 </tr>
 <tr class="odd">
@@ -29,16 +29,19 @@ as the viewer and fetches only the matching order IDs from storage.</td>
 <tr class="even">
 <td>Portal access</td>
 <td>The customer module supports an authenticated, unlicensed request
-reporter. App-side JSM reads are checked against the trusted issue key,
-request and reporter before returning an order or saving a
-decision.</td>
+reporter. JSM requests are read as the signed-in user. The request,
+service desk and original reporter must match the trusted context.
+Decision updates also require the current approver, revision and version.</td>
 </tr>
 <tr class="odd">
 <td>Decisions</td>
 <td>Changes are version checked; edits to approved orders request new
 approval. Earlier revisions and decision notes remain in the order
-audit. Jira Activity notes are internal, posted only after the
-authoritative decision is saved.</td>
+audit. After saving a decision, ScopeLock checks Browse Projects and
+Add Comments for the signed-in user on that issue. Both are required
+before the app can post a fixed internal decision and revision notice.
+If the check or post fails, the decision remains saved. Customer notes
+remain in the app audit history.</td>
 </tr>
 <tr class="even">
 <td>CSV</td>
@@ -48,7 +51,7 @@ After copying, the user controls the CSV.</td>
 </tr>
 <tr class="odd">
 <td>Scopes</td>
-<td>read:jira-work, read:servicedesk-request, write:jira-work and
+<td>read:jira-work, read:servicedesk-request, and
 write:servicedesk-request. The internal note uses the JSM comment
 API.</td>
 </tr>
