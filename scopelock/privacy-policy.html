@@ -6,9 +6,10 @@ identifiers; the request reporter and relevant Atlassian account
 identifiers; change-order titles, descriptions, prices, quantities,
 schedule impact and revisions; and customer decisions, optional notes,
 and timestamps. The app checks Jira permissions and the original request
-reporter to decide who can see or update a change order. Decision notes
-are written to the matching Jira Service Management request as internal
-Activity notes.</p>
+reporter to decide who can see or update a change order. New free-text decision notes stay in the app audit history. When
+permissions allow, ScopeLock posts a fixed internal Activity entry with
+the decision type and revision on the matching request. Older entries
+may include additional details, including the original note.</p>
 <h2 id="storage-and-transfers">Storage and transfers</h2>
 <p>ScopeLock is 100% Forge-native and designed for Runs on Atlassian.
 ScopeLock stores its order and audit records in Atlassian-hosted Forge
