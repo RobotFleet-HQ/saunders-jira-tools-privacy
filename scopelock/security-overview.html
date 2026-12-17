@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ScopeLock | Security</title><style>body{font:17px/1.6 system-ui;color:#102543;max-width:760px;margin:5vh auto;padding:0 5vw;overflow-wrap:anywhere}nav{border-bottom:4px solid #00b49b;padding-bottom:16px}a{color:#0953ab}nav a{margin-right:16px}td,th{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid #ccd}h1{line-height:1.2}</style><nav><a href="support.html">Support</a> <a href="privacy-policy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="security-overview.html">Security</a></nav><main><h1 id="scopelock-security-overview">ScopeLock Security Overview</h1>
-<p>RobotFleet-HQ · December 13, 2026</p>
+<p>RobotFleet-HQ · December 17, 2026</p>
 <table>
 <thead>
 <tr class="header">
@@ -29,16 +29,18 @@ as the viewer and fetches only the matching order IDs from storage.</td>
 <tr class="even">
 <td>Portal access</td>
 <td>The customer module supports an authenticated, unlicensed request
-reporter. App-side JSM reads are checked against the trusted issue key,
-request and reporter before returning an order or saving a
-decision.</td>
+reporter. ScopeLock reads the request as the signed-in user and verifies
+the request, service desk and original reporter before showing the order
+or saving a decision. It does not retry as the app.</td>
 </tr>
 <tr class="odd">
 <td>Decisions</td>
 <td>Changes are version checked; edits to approved orders request new
 approval. Earlier revisions and decision notes remain in the order
-audit. Jira Activity notes are internal, posted only after the
-authoritative decision is saved.</td>
+audit. Saving a decision does not post a Jira comment. An agent may
+post a private summary of the saved decision and revision number.
+ScopeLock checks issue visibility, Edit Issues, Browse Projects and
+Add Comments. Jira enforces internal note access as the signed-in agent.</td>
 </tr>
 <tr class="even">
 <td>CSV</td>
@@ -48,7 +50,7 @@ After copying, the user controls the CSV.</td>
 </tr>
 <tr class="odd">
 <td>Scopes</td>
-<td>read:jira-work, read:servicedesk-request, write:jira-work and
+<td>read:jira-work, read:servicedesk-request and
 write:servicedesk-request. The internal note uses the JSM comment
 API.</td>
 </tr>
